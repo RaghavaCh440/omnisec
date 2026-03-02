@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnisec"
+version = "1.1.1"
+description = "Omni Security & Intelligence Library — AI, MFT, GCS, CyberSecurity, Internet"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["security", "ai", "mft", "gcs", "cybersecurity", "networking", "encryption"]
+
+dependencies = [
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+ai       = ["anthropic>=0.25.0"]
+mft      = ["paramiko>=3.0.0", "cryptography>=41.0.0"]
+gcs      = ["google-cloud-storage>=2.10.0"]
+security = ["cryptography>=41.0.0"]
+internet = ["requests>=2.28.0", "dnspython>=2.4.0"]
+all      = [
+    "anthropic>=0.25.0",
+    "paramiko>=3.0.0",
+    "cryptography>=41.0.0",
+    "google-cloud-storage>=2.10.0",
+    "dnspython>=2.4.0",
+]
+
+[project.scripts]
+omnisec = "omnisec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["omnisec*"]
